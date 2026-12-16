@@ -60,12 +60,33 @@ const buildFilter = (query, forcedStatus) => {
   return filter;
 };
 
-// POST /api/gate/check-out  - employee takes an asset out of the building
+// POST /api/gate/check-out  - an asset leaves the building
+// The asset alone is enough: it is released to its assigned owner. `employeeId` is only needed for
+// shared assets (no owner) or when someone other than the owner takes it (then a note is required).
 exports.checkOut = asyncHandler(async (req, res) => {
   const { assetId, employeeId, note } = req.body;
 
-  const employee = await Employee.findOne({ _id: employeeId, isActive: true });
+  const target = await Asset.findById(assetId).select("assignedTo");
+  if (!target) throw new ApiError(404, "asset.notFound");
+
+  const ownerId = target.assignedTo ? String(target.assignedTo) : null;
+  const takerId = employeeId || ownerId;
+  if (!takerId) throw new ApiError(400, "gate.ownerRequired");
+
+  const employee = await Employee.findOne({ _id: takerId, isActive: true });
   if (!employee) throw new ApiError(404, "employee.inactiveOrMissing");
+
+  // Somebody else is taking an assigned asset -> leave an explanation in the log
+  if (
+    ownerId &&
+    String(employee._id) !== ownerId &&
+    !String(note || "").trim()
+  ) {
+    const owner = await Employee.findById(ownerId).select("fullName");
+    throw new ApiError(400, "gate.noteRequiredNotOwner", {
+      owner: owner?.fullName || "—",
+    });
+  }
 
   // Atomic status flip: only succeeds if the asset is active AND currently in the office
   const asset = await Asset.findOneAndUpdate(

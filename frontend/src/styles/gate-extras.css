@@ -1,0 +1,253 @@
+/* ============================================================
+   FILE:   frontend/src/styles/gate-extras.css
+   STATUS: NEW file - create it at this path
+   ============================================================ */
+/* Styles for: QR scanner, "not permitted" card, owner picker, small helpers.
+   Uses the design tokens from theme.css. */
+
+/* ---------- Scan + Find buttons next to the serial input ---------- */
+/* In a half-width card the buttons drop below the input instead of squeezing it */
+.input-action {
+  flex-wrap: wrap;
+}
+.input-action .input-icon {
+  flex: 1 1 220px;
+}
+.input-action__btns {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+@media (max-width: 520px) {
+  /* The row is a column on phones: flex-basis would become a HEIGHT, so reset it */
+  .input-action .input-icon {
+    flex: 0 0 auto;
+  }
+  .input-action__btns {
+    width: 100%;
+  }
+  .input-action__btns .btn {
+    flex: 1;
+  }
+}
+
+/* ---------- Text button ("Someone else is taking it?") ---------- */
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  justify-self: start;
+}
+.link-btn:hover {
+  color: var(--primary-700);
+}
+.link-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Camera scanner ---------- */
+.scanner {
+  display: grid;
+  gap: 14px;
+}
+.scanner__view {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  max-height: 62dvh;
+  background: #0b1220;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.scanner__view video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+}
+.scanner__view--hidden {
+  display: none;
+}
+.scanner__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+.scanner__pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: scanner-pulse 1.2s ease-in-out infinite;
+  flex: none;
+}
+@keyframes scanner-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.scanner__error {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  padding: 20px 8px;
+}
+.scanner__error > svg {
+  color: var(--danger);
+}
+.scanner__error p {
+  margin: 0;
+  color: var(--text-soft);
+  max-width: 34ch;
+}
+.scanner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ---------- "Not permitted to leave" ---------- */
+.denied-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--danger-bg);
+  border: 2px solid var(--danger);
+  border-radius: 12px;
+  animation: denied-in 0.18s ease-out;
+}
+.denied-card > svg {
+  flex: none;
+  color: var(--danger);
+}
+.denied-card h4 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--danger);
+}
+.denied-card p {
+  margin: 0 0 6px;
+  color: #7f1d1d;
+}
+.denied-card p:last-child {
+  margin-bottom: 0;
+  font-weight: 600;
+}
+@keyframes denied-in {
+  from {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- Owner picker (Assets form) ---------- */
+.picker {
+  position: relative;
+}
+.picker__list {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.picker__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  border-radius: 6px;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+.picker__item:hover,
+.picker__item[aria-selected="true"] {
+  background: var(--primary-50);
+}
+.picker__item small {
+  display: block;
+  color: var(--muted);
+}
+.picker__empty {
+  padding: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.picker__chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--primary-50);
+  border: 1px solid var(--primary-100);
+  border-radius: var(--radius-sm);
+}
+.picker__chip-body {
+  flex: 1;
+  min-width: 0;
+}
+.picker__chip-body b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker__chip-body small {
+  color: var(--muted);
+}
+.field__hint {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner__pulse,
+  .denied-card {
+    animation: none;
+  }
+}

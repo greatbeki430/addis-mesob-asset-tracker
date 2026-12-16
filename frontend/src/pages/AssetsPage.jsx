@@ -18,6 +18,7 @@ import EmptyState from "../components/ui/EmptyState.jsx";
 import Pagination from "../components/ui/Pagination.jsx";
 import Modal from "../components/ui/Modal.jsx";
 import ConfirmDialog from "../components/ui/ConfirmDialog.jsx";
+import EmployeePicker from "../components/ui/EmployeePicker.jsx";
 import { AssetIcon } from "../components/gate/Cards.jsx";
 
 const LIMIT = 8;
@@ -29,6 +30,7 @@ const EMPTY = {
   model: "",
   notes: "",
   isActive: true,
+  owner: null, // the selected employee object (sent to the API as assignedTo)
 };
 
 export default function AssetsPage() {
@@ -69,6 +71,7 @@ export default function AssetsPage() {
       model: asset.model || "",
       notes: asset.notes || "",
       isActive: asset.isActive,
+      owner: asset.assignedTo || null,
     });
     setFormError("");
     setEditing(asset);
@@ -79,8 +82,10 @@ export default function AssetsPage() {
     setSaving(true);
     setFormError("");
     try {
-      if (editing._id) await api.patch(`/assets/${editing._id}`, form);
-      else await api.post("/assets", form);
+      const { owner, ...fields } = form;
+      const payload = { ...fields, assignedTo: owner?._id || null };
+      if (editing._id) await api.patch(`/assets/${editing._id}`, payload);
+      else await api.post("/assets", payload);
       toast.success(editing._id ? t("assets.updated") : t("assets.registered"));
       setEditing(null);
       reload();
@@ -175,6 +180,7 @@ export default function AssetsPage() {
                   <th>{t("table.asset")}</th>
                   <th>{t("table.serial")}</th>
                   <th>{t("table.tag")}</th>
+                  <th>{t("table.owner")}</th>
                   <th>{t("table.location")}</th>
                   <th>{t("table.status")}</th>
                   <th />
@@ -200,6 +206,22 @@ export default function AssetsPage() {
                       <code>{asset.serialNumber}</code>
                     </td>
                     <td data-label={t("table.tag")}>{asset.assetTag || "—"}</td>
+                    <td data-label={t("table.owner")}>
+                      {asset.assignedTo ? (
+                        <>
+                          <div className="cell-main">
+                            {asset.assignedTo.fullName}
+                          </div>
+                          <div className="cell-sub">
+                            {asset.assignedTo.employeeId}
+                            {asset.assignedTo.isActive === false &&
+                              ` · ${t("badge.inactive")}`}
+                          </div>
+                        </>
+                      ) : (
+                        <span className="muted">{t("assets.shared")}</span>
+                      )}
+                    </td>
                     <td data-label={t("table.location")}>
                       {asset.status === "checked_out" ? (
                         <Badge tone="warning">{t("badge.outside")}</Badge>
@@ -334,6 +356,15 @@ export default function AssetsPage() {
                 maxLength={80}
               />
             </div>
+          </div>
+          <div className="field">
+            <label htmlFor="as-owner">{t("assets.fieldOwner")}</label>
+            <EmployeePicker
+              inputId="as-owner"
+              value={form.owner}
+              onChange={(owner) => setForm((f) => ({ ...f, owner }))}
+            />
+            <p className="field__hint">{t("assets.ownerHint")}</p>
           </div>
           <div className="field">
             <label htmlFor="as-notes">{t("assets.fieldNotes")}</label>

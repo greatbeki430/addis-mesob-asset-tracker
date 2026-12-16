@@ -1,6 +1,6 @@
 // ============================================================
 // FILE:   frontend/src/i18n/am.js
-// STATUS: NEW file - create it at this path
+// STATUS: UPDATED - existing file, replace its whole content with this
 // ============================================================
 /**
  * የአማርኛ ጽሑፎች (Amharic texts).
@@ -90,6 +90,7 @@ export default {
   "table.status": "ሁኔታ",
   "table.tag": "መለያ",
   "table.location": "የሚገኝበት",
+  "table.owner": "ባለቤት",
 
   // ---------- Time ----------
   "time.dayHour": "{d} ቀን {h} ሰዓት",
@@ -164,6 +165,21 @@ export default {
   "gate.scanHint": "ሲሪያል ቁጥሩን ወይም የንብረት መለያውን ይቃኙ ወይም ይጻፉ",
   "gate.serialPlaceholder": "ሲሪያል ቁጥር ወይም መለያ",
 
+  // ---------- QR / barcode scanner ----------
+  "scan.button": "ስካን",
+  "scan.title": "QR ኮድ ወይም ባርኮድ ይቃኙ",
+  "scan.starting": "ካሜራ በመክፈት ላይ…",
+  "scan.hint": "ስልኩን አረጋግተው ይያዙና ካሜራውን በመሳሪያው ላይ ወዳለው QR ኮድ ወይም ባርኮድ ያዙሩ።",
+  "scan.denied":
+    "የካሜራ መዳረሻ ታግዷል። በአሳሽዎ ቅንብር ለዚህ ድረ-ገጽ ካሜራ እንዲፈቀድ አድርገው እንደገና ይሞክሩ።",
+  "scan.noCamera": "በዚህ መሳሪያ ላይ ካሜራ አልተገኘም።",
+  "scan.insecure": "ካሜራው የሚሰራው ደህንነቱ በተጠበቀ (https) ግንኙነት ብቻ ነው።",
+  "scan.failed":
+    "ካሜራውን ማስጀመር አልተቻለም። ካሜራውን እየተጠቀሙ ያሉ ሌሎች መተግበሪያዎችን ዘግተው እንደገና ይሞክሩ።",
+  "scan.fromPhoto": "በምትኩ ፎቶ ያንሱ ወይም ይምረጡ",
+  "scan.photoFailed":
+    "በዚያ ፎቶ ላይ QR ኮድም ሆነ ባርኮድ ማንበብ አልተቻለም። ቀረብ ብለው በጥሩ ብርሃን እንደገና ይሞክሩ።",
+
   // ---------- Check-out ----------
   "checkout.assetTitle": "ንብረት",
   "checkout.assetDeactivated": "ይህ ንብረት ተቦዝኗል፤ ከግቢ ሊወጣ አይችልም።",
@@ -176,6 +192,20 @@ export default {
   "checkout.holding_other": "በአሁኑ ጊዜ ሌሎች {count} ንብረቶች ይዘዋል",
   "checkout.notePlaceholder": "ለምሳሌ ከቻርጀርና ከቦርሳ ጋር",
   "checkout.confirm": "ወጪውን አረጋግጥ",
+  "checkout.ownerBadge": "ባለቤት",
+  "checkout.ownerAuto": "ይህ ንብረት ከታች ላለው ሠራተኛ የተመደበ ነው። ወጪውን ለመመዝገብ ብቻ ያረጋግጡ።",
+  "checkout.noOwner": "ለዚህ ንብረት የተመደበ ባለቤት የለም። የሚወስደውን ሠራተኛ መታወቂያ ቁጥር ያስገቡ።",
+  "checkout.ownerInactive":
+    "የተመደበለት ባለቤት ({name}) ተቦዝኗል። የሚወስደውን ሠራተኛ መታወቂያ ቁጥር ያስገቡ።",
+  "checkout.notOwnerInfo":
+    "ይህ ንብረት የ{name} ነው። የሚወስደውን ሰው መታወቂያ ቁጥርና ምክንያቱን በማስታወሻ ያስገቡ።",
+  "checkout.someoneElse": "ሌላ ሰው ነው የሚወስደው?",
+  "checkout.useOwner": "የተመደበለትን ባለቤት ተጠቀም",
+  "checkout.noteRequired": "ማስታወሻ (ግዴታ)",
+  "checkout.noteRequiredPlaceholder": "ማን እንደሚወስደውና ለምን",
+  "checkout.deniedTitle": "ከግቢ እንዲወጣ አልተፈቀደም",
+  "checkout.deniedAdvice":
+    "ይህ ዕቃ እንዲወጣ አይፍቀዱ። ከግቢ መውጣት የሚችሉት በሥራ አስኪያጁ የተመዘገቡ ንብረቶች ብቻ ናቸው፤ ሠራተኛውን ወደ ሥራ አስኪያጁ ይላኩት።",
   "checkout.toast": "ወጪው ተመዝግቧል",
   "checkout.receiptTitle": "ተመዝግቧል፦ {serial} → {name}",
   "checkout.receiptText": "{type} በ{time} ከግቢ ወጥቷል",
@@ -264,6 +294,13 @@ export default {
   "assets.fieldBrand": "ብራንድ",
   "assets.fieldModel": "ሞዴል",
   "assets.fieldNotes": "ማስታወሻ",
+  "assets.fieldOwner": "የተመደበለት ባለቤት",
+  "assets.ownerHint":
+    "አማራጭ ነው። ከተሞላ በበሩ ላይ ንብረቱ በአንድ ማረጋገጫ ለባለቤቱ ይለቀቃል። የጋራ ንብረት ከሆነ ባዶ ይተዉት።",
+  "assets.ownerPlaceholder": "ሠራተኛን በስም ወይም በመታወቂያ ቁጥር ይፈልጉ…",
+  "assets.ownerNone": "ምንም ሠራተኛ አልተገኘም",
+  "assets.ownerClear": "ባለቤቱን አስወግድ",
+  "assets.shared": "የጋራ (ባለቤት የለውም)",
   "assets.activeCheck": "ንቁ ንብረት",
   "assets.updated": "ንብረቱ ተስተካክሏል",
   "assets.registered": "ንብረቱ ተመዝግቧል",

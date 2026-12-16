@@ -17,6 +17,7 @@ import api, { getErrorMessage } from "../../api/client.js";
 import { useI18n } from "../../i18n/LanguageContext.jsx";
 import { hoursSince } from "../../utils/format.js";
 import { AssetCard, EmployeeCard } from "./Cards.jsx";
+import QrScanButton from "./QrScanButton.jsx";
 
 export default function ReturnPanel() {
   const { t, tType, fmt } = useI18n();
@@ -39,17 +40,28 @@ export default function ReturnPanel() {
     setTimeout(() => serialRef.current?.focus(), 50);
   };
 
-  const lookup = async () => {
-    const code = serial.trim();
+  // `scanned` is the raw text of a QR code / barcode; without it the typed serial is used
+  const lookup = async (scanned) => {
+    const fromScan = typeof scanned === "string";
+    const code = (fromScan ? scanned : serial).trim();
     if (!code) return;
     setBusy(true);
     setError("");
     setReceipt(null);
     try {
-      const res = await api.get(`/assets/lookup/${encodeURIComponent(code)}`);
+      const res = await api.get(
+        `/assets/lookup/${encodeURIComponent(code.slice(0, 500))}`,
+      );
+      setSerial(res.data.asset.serialNumber);
       setAsset(res.data.asset);
       setOpenLog(res.data.openLog);
+      // Select the text (so the next scan replaces it) - but never steal focus from another field
+      setTimeout(() => {
+        if (document.activeElement === serialRef.current)
+          serialRef.current.select();
+      }, 50);
     } catch (err) {
+      if (fromScan) setSerial(code.slice(0, 60));
       setAsset(null);
       setOpenLog(null);
       setError(getErrorMessage(err));
@@ -95,7 +107,15 @@ export default function ReturnPanel() {
               placeholder={t("gate.serialPlaceholder")}
               aria-label={t("gate.serialPlaceholder")}
               value={serial}
-              onChange={(e) => setSerial(e.target.value)}
+              onChange={(e) => {
+                setSerial(e.target.value);
+                // Typing a different code invalidates the asset that is on screen
+                if (asset || error) {
+                  setAsset(null);
+                  setOpenLog(null);
+                  setError("");
+                }
+              }}
               onKeyDown={(e) =>
                 e.key === "Enter" && (e.preventDefault(), lookup())
               }
@@ -104,13 +124,16 @@ export default function ReturnPanel() {
               autoComplete="off"
             />
           </div>
-          <button
-            className="btn btn-primary btn-lg"
-            onClick={lookup}
-            disabled={busy || !serial.trim()}
-          >
-            <Search size={18} /> {busy ? "…" : t("common.find")}
-          </button>
+          <div className="input-action__btns">
+            <QrScanButton onScan={lookup} disabled={busy} />
+            <button
+              className="btn btn-primary btn-lg"
+              onClick={() => lookup()}
+              disabled={busy || !serial.trim()}
+            >
+              <Search size={18} /> {busy ? "…" : t("common.find")}
+            </button>
+          </div>
         </div>
 
         {error && <div className="alert alert-danger">{error}</div>}

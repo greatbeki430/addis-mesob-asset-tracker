@@ -17,6 +17,12 @@ const passwordRule = z
   .regex(/[A-Za-z]/, "validation.passwordLetter")
   .regex(/\d/, "validation.passwordNumber");
 
+// "" / undefined -> null (no owner); otherwise a valid ObjectId string
+const nullableObjectId = z.preprocess(
+  (v) => (v === "" || v === undefined ? null : v),
+  objectId.nullable(),
+);
+
 const optionalText = (max) => z.string().trim().max(max).optional().default("");
 
 // ---------- Auth ----------
@@ -89,6 +95,7 @@ const assetCreateSchema = z.object({
   brand: optionalText(60),
   model: optionalText(80),
   notes: optionalText(300),
+  assignedTo: nullableObjectId.optional(),
 });
 
 const assetUpdateSchema = assetCreateSchema
@@ -98,7 +105,11 @@ const assetUpdateSchema = assetCreateSchema
 // ---------- Gate ----------
 const checkOutSchema = z.object({
   assetId: objectId,
-  employeeId: objectId,
+  // Optional: when omitted, the asset's assigned owner takes it out
+  employeeId: z.preprocess(
+    (v) => (v === "" || v === null ? undefined : v),
+    objectId.optional(),
+  ),
   note: optionalText(300),
 });
 

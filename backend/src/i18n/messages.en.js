@@ -1,6 +1,6 @@
 // ============================================================
 // FILE:   backend/src/i18n/messages.en.js
-// STATUS: NEW file - create it at this path
+// STATUS: UPDATED - existing file, replace its whole content with this
 // ============================================================
 /**
  * English messages (also the fallback language).
@@ -66,6 +66,10 @@ module.exports = {
   "gate.checkedOut": "Check-out recorded",
   "gate.returned": "Return recorded",
   "gate.noOpenLog": "This asset has no open check-out record",
+  "gate.ownerRequired":
+    "This asset has no assigned owner. Choose the employee who is taking it.",
+  "gate.noteRequiredNotOwner":
+    "This asset is assigned to {owner}. Enter a note saying who is taking it and why.",
 
   // ---------- Validation ----------
   "validation.requiredField": '"{field}" is required',

@@ -1,6 +1,6 @@
 // ============================================================
 // FILE:   frontend/src/i18n/en.js
-// STATUS: NEW file - create it at this path
+// STATUS: UPDATED - existing file, replace its whole content with this
 // ============================================================
 /**
  * English texts (also the fallback language).
@@ -91,6 +91,7 @@ export default {
   "table.status": "Status",
   "table.tag": "Tag",
   "table.location": "Location",
+  "table.owner": "Owner",
 
   // ---------- Time ----------
   "time.dayHour": "{d}d {h}h",
@@ -167,6 +168,22 @@ export default {
   "gate.scanHint": "Scan or type the serial number / asset tag",
   "gate.serialPlaceholder": "Serial number or tag",
 
+  // ---------- QR / barcode scanner ----------
+  "scan.button": "Scan",
+  "scan.title": "Scan QR code or barcode",
+  "scan.starting": "Starting the camera…",
+  "scan.hint":
+    "Hold the phone steady and point the camera at the QR code or barcode on the device.",
+  "scan.denied":
+    "Camera access is blocked. Allow the camera for this site in your browser settings, then try again.",
+  "scan.noCamera": "No camera was found on this device.",
+  "scan.insecure": "The camera only works on a secure (https) connection.",
+  "scan.failed":
+    "The camera could not be started. Close other apps that may be using it, then try again.",
+  "scan.fromPhoto": "Take or choose a photo instead",
+  "scan.photoFailed":
+    "No QR code or barcode could be read in that photo. Try again from closer and in good light.",
+
   // ---------- Check-out ----------
   "checkout.assetTitle": "Asset",
   "checkout.assetDeactivated":
@@ -180,6 +197,22 @@ export default {
   "checkout.holding_other": "Currently holding {count} other items",
   "checkout.notePlaceholder": "e.g. with charger and bag",
   "checkout.confirm": "Confirm check-out",
+  "checkout.ownerBadge": "Owner",
+  "checkout.ownerAuto":
+    "This asset is assigned to the employee below. Just confirm to record the check-out.",
+  "checkout.noOwner":
+    "No owner is assigned to this asset. Enter the ID of the employee taking it.",
+  "checkout.ownerInactive":
+    "The assigned owner ({name}) is deactivated. Enter the ID of the employee taking it.",
+  "checkout.notOwnerInfo":
+    "This asset belongs to {name}. Enter the ID of the person taking it and a note explaining why.",
+  "checkout.someoneElse": "Someone else is taking it?",
+  "checkout.useOwner": "Use the assigned owner",
+  "checkout.noteRequired": "Note (required)",
+  "checkout.noteRequiredPlaceholder": "Who is taking it and why",
+  "checkout.deniedTitle": "Not permitted to leave",
+  "checkout.deniedAdvice":
+    "Do not let this item out. Only assets registered by the manager may leave the building — send the employee to the manager.",
   "checkout.toast": "Check-out recorded",
   "checkout.receiptTitle": "Recorded: {serial} → {name}",
   "checkout.receiptText": "{type} left the building at {time}",
@@ -273,6 +306,13 @@ export default {
   "assets.fieldBrand": "Brand",
   "assets.fieldModel": "Model",
   "assets.fieldNotes": "Notes",
+  "assets.fieldOwner": "Assigned owner",
+  "assets.ownerHint":
+    "Optional. If set, the gate releases this asset to its owner with a single confirmation. Leave empty for shared assets.",
+  "assets.ownerPlaceholder": "Search employee by name or ID…",
+  "assets.ownerNone": "No employee found",
+  "assets.ownerClear": "Remove owner",
+  "assets.shared": "Shared (no owner)",
   "assets.activeCheck": "Active asset",
   "assets.updated": "Asset updated",
   "assets.registered": "Asset registered",

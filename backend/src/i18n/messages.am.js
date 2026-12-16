@@ -1,6 +1,6 @@
 // ============================================================
 // FILE:   backend/src/i18n/messages.am.js
-// STATUS: NEW file - create it at this path
+// STATUS: UPDATED - existing file, replace its whole content with this
 // ============================================================
 /**
  * የአማርኛ መልዕክቶች (Amharic messages).
@@ -61,6 +61,9 @@ module.exports = {
   "gate.checkedOut": "የንብረት ወጪ ተመዝግቧል",
   "gate.returned": "የንብረት ተመላሽ ተመዝግቧል",
   "gate.noOpenLog": "ለዚህ ንብረት ገና ያልተመለሰ የወጪ መዝገብ የለም",
+  "gate.ownerRequired": "ለዚህ ንብረት የተመደበ ባለቤት የለም። ንብረቱን የሚወስደውን ሠራተኛ ይምረጡ።",
+  "gate.noteRequiredNotOwner":
+    "ይህ ንብረት ለ{owner} የተመደበ ነው። ማን እንደሚወስደውና ለምን እንደሆነ በማስታወሻ ይጻፉ።",
 
   // ---------- Validation ----------
   "validation.requiredField": "«{field}» መሞላት አለበት",

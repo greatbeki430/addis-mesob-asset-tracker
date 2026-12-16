@@ -38,6 +38,14 @@ const assetSchema = new mongoose.Schema(
       default: ASSET_STATUS.IN_OFFICE,
       index: true,
     },
+    // The employee this asset is permanently assigned to. At the gate the asset alone identifies who is
+    // taking it out. null = shared asset (projector, pool laptop...) -> the guard enters the employee.
+    assignedTo: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Employee",
+      default: null,
+      index: true,
+    },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true },
