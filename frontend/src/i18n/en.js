@@ -162,11 +162,15 @@ export default {
 
   // ---------- Gate desk (shared) ----------
   "gate.title": "Gate Desk",
-  "gate.subtitle": "Record assets leaving and returning through the gate",
-  "gate.tabCheckout": "Check-out",
-  "gate.tabReturn": "Return",
+  "gate.subtitle":
+    "Scan or type an asset — the system knows whether it is leaving or coming back",
   "gate.scanHint": "Scan or type the serial number / asset tag",
   "gate.serialPlaceholder": "Serial number or tag",
+  "gate.statusIn": "Inside the office — ready to go out",
+  "gate.statusOut": "Outside — coming back in",
+  "gate.whoTakes": "Who is taking it?",
+  "gate.pickPlaceholder": "Type the employee's name or ID…",
+  "gate.addNote": "Add a note",
 
   // ---------- QR / barcode scanner ----------
   "scan.button": "Scan",
@@ -185,21 +189,13 @@ export default {
     "No QR code or barcode could be read in that photo. Try again from closer and in good light.",
 
   // ---------- Check-out ----------
-  "checkout.assetTitle": "Asset",
   "checkout.assetDeactivated":
     "This asset is deactivated and cannot leave the building.",
-  "checkout.alreadyOutside":
-    "Already outside with {name} since {date}. Use the {tab} tab when it comes back.",
-  "checkout.employeeTitle": "Employee",
-  "checkout.employeeHint": "Enter the employee ID taking the asset",
-  "checkout.employeePlaceholder": "Employee ID (e.g. AK-001)",
   "checkout.holding_one": "Currently holding {count} other item",
   "checkout.holding_other": "Currently holding {count} other items",
   "checkout.notePlaceholder": "e.g. with charger and bag",
   "checkout.confirm": "Confirm check-out",
   "checkout.ownerBadge": "Owner",
-  "checkout.ownerAuto":
-    "This asset is assigned to the employee below. Just confirm to record the check-out.",
   "checkout.noOwner":
     "No owner is assigned to this asset. Enter the ID of the employee taking it.",
   "checkout.ownerInactive":
@@ -218,17 +214,10 @@ export default {
   "checkout.receiptText": "{type} left the building at {time}",
 
   // ---------- Return ----------
-  "return.assetTitle": "Returning asset",
-  "return.alreadyInOffice":
-    "This asset is already in the office — there is nothing to receive.",
-  "return.confirmTitle": "Confirm return",
-  "return.confirmHint": "Check the details, then receive the asset",
   "return.takenOut": "Taken out",
-  "return.releasedBy": "Released by",
   "return.timeOutside": "Time outside",
   "return.conditionNote": "Condition / note (optional)",
   "return.notePlaceholder": "e.g. returned with charger",
-  "return.findFirst": "Find an asset that is currently outside to continue.",
   "return.confirm": "Confirm return",
   "return.toast": "Return recorded",
   "return.receiptTitle": "Received: {serial} from {name}",
@@ -308,7 +297,10 @@ export default {
   "assets.fieldNotes": "Notes",
   "assets.fieldOwner": "Assigned owner",
   "assets.ownerHint":
-    "Optional. If set, the gate releases this asset to its owner with a single confirmation. Leave empty for shared assets.",
+    "Choose the employee this asset belongs to. At the gate the guard only scans the asset — the owner is filled in automatically.",
+  "assets.ownerRequired":
+    "Choose the owner of this asset, or tick “Shared asset”.",
+  "assets.sharedCheck": "Shared asset (no permanent owner, e.g. a projector)",
   "assets.ownerPlaceholder": "Search employee by name or ID…",
   "assets.ownerNone": "No employee found",
   "assets.ownerClear": "Remove owner",

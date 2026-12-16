@@ -28,6 +28,27 @@ exports.listEmployees = asyncHandler(async (req, res) => {
   res.json({ success: true, data: items, meta: buildMeta(total, page, limit) });
 });
 
+// GET /api/employees/search?q=yar   (security officers + admins)
+// Type-ahead used by the gate desk and the asset form: active employees whose name or ID matches.
+// Returns only what the screens need, at most 8 people.
+exports.searchEmployees = asyncHandler(async (req, res) => {
+  const q = String(req.query.q ?? "")
+    .trim()
+    .slice(0, 60);
+  if (!q) return res.json({ success: true, data: [] });
+
+  const rx = new RegExp(escapeRegex(q), "i");
+  const items = await Employee.find({
+    isActive: true,
+    $or: [{ fullName: rx }, { employeeId: rx }],
+  })
+    .select("employeeId fullName department phone isActive")
+    .sort({ fullName: 1 })
+    .limit(Math.min(Math.max(parseInt(req.query.limit, 10) || 6, 1), 8));
+
+  res.json({ success: true, data: items });
+});
+
 // GET /api/employees/lookup/:employeeId  (used by the gate desk)
 exports.lookupEmployee = asyncHandler(async (req, res) => {
   const code = String(req.params.employeeId).trim().toUpperCase();

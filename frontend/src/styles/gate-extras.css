@@ -1,6 +1,6 @@
 /* ============================================================
    FILE:   frontend/src/styles/gate-extras.css
-   STATUS: NEW file - create it at this path
+   STATUS: UPDATED - existing file, replace its whole content with this
    ============================================================ */
 /* Styles for: QR scanner, "not permitted" card, owner picker, small helpers.
    Uses the design tokens from theme.css. */
@@ -243,6 +243,62 @@
   margin: 4px 0 0;
   color: var(--muted);
   font-size: 0.82rem;
+}
+
+/* ---------- One-screen Gate Desk ---------- */
+.gate-desk {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.gate-desk__card {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+.gate-desk__hint {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.btn-xl {
+  min-height: 64px;
+  padding: 16px 24px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.gate-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+.gate-status--in {
+  background: var(--info-bg);
+  color: var(--info);
+}
+.gate-status--out {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.gate-desk .field {
+  display: grid;
+  gap: 6px;
+}
+.gate-desk .field > label {
+  font-weight: 600;
+}
+.gate-desk .receipt {
+  margin: 0;
+}
+@media (max-width: 520px) {
+  .gate-desk__card {
+    padding: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

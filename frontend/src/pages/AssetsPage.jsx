@@ -31,6 +31,7 @@ const EMPTY = {
   notes: "",
   isActive: true,
   owner: null, // the selected employee object (sent to the API as assignedTo)
+  shared: false, // true = shared asset with no permanent owner (e.g. a projector)
 };
 
 export default function AssetsPage() {
@@ -72,6 +73,7 @@ export default function AssetsPage() {
       notes: asset.notes || "",
       isActive: asset.isActive,
       owner: asset.assignedTo || null,
+      shared: false, // an asset without an owner must be confirmed as "shared" or given an owner
     });
     setFormError("");
     setEditing(asset);
@@ -82,8 +84,16 @@ export default function AssetsPage() {
     setSaving(true);
     setFormError("");
     try {
-      const { owner, ...fields } = form;
-      const payload = { ...fields, assignedTo: owner?._id || null };
+      const { owner, shared, ...fields } = form;
+      if (!owner && !shared) {
+        setFormError(t("assets.ownerRequired"));
+        setSaving(false);
+        return;
+      }
+      const payload = {
+        ...fields,
+        assignedTo: shared ? null : owner?._id || null,
+      };
       if (editing._id) await api.patch(`/assets/${editing._id}`, payload);
       else await api.post("/assets", payload);
       toast.success(editing._id ? t("assets.updated") : t("assets.registered"));
@@ -359,11 +369,27 @@ export default function AssetsPage() {
           </div>
           <div className="field">
             <label htmlFor="as-owner">{t("assets.fieldOwner")}</label>
-            <EmployeePicker
-              inputId="as-owner"
-              value={form.owner}
-              onChange={(owner) => setForm((f) => ({ ...f, owner }))}
-            />
+            {!form.shared && (
+              <EmployeePicker
+                inputId="as-owner"
+                value={form.owner}
+                onChange={(owner) => setForm((f) => ({ ...f, owner }))}
+              />
+            )}
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={form.shared}
+                onChange={(e) =>
+                  setForm((f) => ({
+                    ...f,
+                    shared: e.target.checked,
+                    owner: e.target.checked ? null : f.owner,
+                  }))
+                }
+              />
+              {t("assets.sharedCheck")}
+            </label>
             <p className="field__hint">{t("assets.ownerHint")}</p>
           </div>
           <div className="field">

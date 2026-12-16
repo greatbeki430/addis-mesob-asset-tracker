@@ -1,6 +1,6 @@
 // ============================================================
 // FILE:   frontend/src/components/ui/EmployeePicker.jsx
-// STATUS: NEW file - create it at this path
+// STATUS: UPDATED - existing file, replace its whole content with this
 // ============================================================
 import { useEffect, useId, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
@@ -14,8 +14,15 @@ import { initials } from "../../utils/format.js";
  * Search-as-you-type employee selector (used to choose an asset's owner).
  *   value:    the selected employee object ({ _id, fullName, employeeId, department, isActive }) or null
  *   onChange: called with the employee, or null when cleared
+ * Uses GET /employees/search, which security officers may call too (the gate desk uses this picker).
  */
-export default function EmployeePicker({ value, onChange, inputId }) {
+export default function EmployeePicker({
+  value,
+  onChange,
+  inputId,
+  placeholder,
+  autoFocus = false,
+}) {
   const { t } = useI18n();
   const listId = useId();
   const rootRef = useRef(null);
@@ -35,9 +42,7 @@ export default function EmployeePicker({ value, onChange, inputId }) {
     let ignore = false;
     setLoading(true);
     api
-      .get("/employees", {
-        params: { q: debounced, isActive: "true", limit: 6, page: 1 },
-      })
+      .get("/employees/search", { params: { q: debounced, limit: 6 } })
       .then((res) => {
         if (!ignore) {
           setResults(res.data);
@@ -128,7 +133,8 @@ export default function EmployeePicker({ value, onChange, inputId }) {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder={t("assets.ownerPlaceholder")}
+          placeholder={placeholder || t("assets.ownerPlaceholder")}
+          autoFocus={autoFocus}
           autoComplete="off"
           role="combobox"
           aria-expanded={open && debounced.length > 0}

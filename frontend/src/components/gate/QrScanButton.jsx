@@ -1,6 +1,6 @@
 // ============================================================
 // FILE:   frontend/src/components/gate/QrScanButton.jsx
-// STATUS: NEW file - create it at this path
+// STATUS: UPDATED - existing file, replace its whole content with this
 // ============================================================
 import { lazy, Suspense, useState } from "react";
 import { ScanQrCode } from "lucide-react";
@@ -13,7 +13,11 @@ const QrScannerModal = lazy(() => import("./QrScannerModal.jsx"));
 /**
  * "Scan" button. Opens the camera; calls onScan(text) with whatever the QR code / barcode contains.
  */
-export default function QrScanButton({ onScan, disabled = false }) {
+export default function QrScanButton({
+  onScan,
+  disabled = false,
+  primary = false,
+}) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
@@ -21,7 +25,7 @@ export default function QrScanButton({ onScan, disabled = false }) {
     <>
       <button
         type="button"
-        className="btn btn-outline btn-lg"
+        className={`btn ${primary ? "btn-primary" : "btn-outline"} btn-lg`}
         onClick={() => setOpen(true)}
         disabled={disabled}
       >

@@ -159,11 +159,14 @@ export default {
 
   // ---------- Gate desk (shared) ----------
   "gate.title": "የበር መቆጣጠሪያ",
-  "gate.subtitle": "በበሩ የሚወጡና የሚመለሱ ንብረቶችን ይመዝግቡ",
-  "gate.tabCheckout": "ወጪ",
-  "gate.tabReturn": "ተመላሽ",
+  "gate.subtitle": "ንብረት ይቃኙ ወይም ያስገቡ — እየወጣ ወይም እየተመለሰ መሆኑን ሲስተሙ ራሱ ያውቃል",
   "gate.scanHint": "ሲሪያል ቁጥሩን ወይም የንብረት መለያውን ይቃኙ ወይም ይጻፉ",
   "gate.serialPlaceholder": "ሲሪያል ቁጥር ወይም መለያ",
+  "gate.statusIn": "በቢሮ ውስጥ ነው — ለመውጣት ዝግጁ",
+  "gate.statusOut": "ከግቢ ውጭ ነው — እየተመለሰ ነው",
+  "gate.whoTakes": "ማን ነው የሚወስደው?",
+  "gate.pickPlaceholder": "የሠራተኛውን ስም ወይም መታወቂያ ቁጥር ይጻፉ…",
+  "gate.addNote": "ማስታወሻ ጨምር",
 
   // ---------- QR / barcode scanner ----------
   "scan.button": "ስካን",
@@ -181,19 +184,12 @@ export default {
     "በዚያ ፎቶ ላይ QR ኮድም ሆነ ባርኮድ ማንበብ አልተቻለም። ቀረብ ብለው በጥሩ ብርሃን እንደገና ይሞክሩ።",
 
   // ---------- Check-out ----------
-  "checkout.assetTitle": "ንብረት",
   "checkout.assetDeactivated": "ይህ ንብረት ተቦዝኗል፤ ከግቢ ሊወጣ አይችልም።",
-  "checkout.alreadyOutside":
-    "ይህ ንብረት ከ{date} ጀምሮ ከ{name} ጋር ከግቢ ውጭ ነው። ሲመለስ «{tab}» የሚለውን ትር ይጠቀሙ።",
-  "checkout.employeeTitle": "ሠራተኛ",
-  "checkout.employeeHint": "ንብረቱን የሚወስደውን ሠራተኛ መታወቂያ ቁጥር ያስገቡ",
-  "checkout.employeePlaceholder": "የሠራተኛ መታወቂያ ቁጥር (ለምሳሌ AK-001)",
   "checkout.holding_one": "በአሁኑ ጊዜ ሌላ {count} ንብረት ይዘዋል",
   "checkout.holding_other": "በአሁኑ ጊዜ ሌሎች {count} ንብረቶች ይዘዋል",
   "checkout.notePlaceholder": "ለምሳሌ ከቻርጀርና ከቦርሳ ጋር",
   "checkout.confirm": "ወጪውን አረጋግጥ",
   "checkout.ownerBadge": "ባለቤት",
-  "checkout.ownerAuto": "ይህ ንብረት ከታች ላለው ሠራተኛ የተመደበ ነው። ወጪውን ለመመዝገብ ብቻ ያረጋግጡ።",
   "checkout.noOwner": "ለዚህ ንብረት የተመደበ ባለቤት የለም። የሚወስደውን ሠራተኛ መታወቂያ ቁጥር ያስገቡ።",
   "checkout.ownerInactive":
     "የተመደበለት ባለቤት ({name}) ተቦዝኗል። የሚወስደውን ሠራተኛ መታወቂያ ቁጥር ያስገቡ።",
@@ -211,16 +207,10 @@ export default {
   "checkout.receiptText": "{type} በ{time} ከግቢ ወጥቷል",
 
   // ---------- Return ----------
-  "return.assetTitle": "የሚመለስ ንብረት",
-  "return.alreadyInOffice": "ይህ ንብረት አስቀድሞ በቢሮ ውስጥ ነው — የሚቀበሉት ነገር የለም።",
-  "return.confirmTitle": "ተመላሹን አረጋግጥ",
-  "return.confirmHint": "ዝርዝሩን ያረጋግጡ፣ ከዚያም ንብረቱን ይቀበሉ",
   "return.takenOut": "የወጣበት",
-  "return.releasedBy": "ያስወጣው",
   "return.timeOutside": "ከግቢ ውጭ የቆየበት ጊዜ",
   "return.conditionNote": "የንብረቱ ሁኔታ / ማስታወሻ (አማራጭ)",
   "return.notePlaceholder": "ለምሳሌ ከቻርጀር ጋር ተመልሷል",
-  "return.findFirst": "ለመቀጠል አሁን ከግቢ ውጭ ያለ ንብረት ይፈልጉ።",
   "return.confirm": "ተመላሹን አረጋግጥ",
   "return.toast": "ተመላሹ ተመዝግቧል",
   "return.receiptTitle": "ተቀብለዋል፦ {serial} ከ{name}",
@@ -296,7 +286,9 @@ export default {
   "assets.fieldNotes": "ማስታወሻ",
   "assets.fieldOwner": "የተመደበለት ባለቤት",
   "assets.ownerHint":
-    "አማራጭ ነው። ከተሞላ በበሩ ላይ ንብረቱ በአንድ ማረጋገጫ ለባለቤቱ ይለቀቃል። የጋራ ንብረት ከሆነ ባዶ ይተዉት።",
+    "ንብረቱ የማን እንደሆነ ሠራተኛውን ይምረጡ። በበሩ ላይ ጥበቃው ንብረቱን ብቻ ይቃኛል — ባለቤቱ በራሱ ይሞላል።",
+  "assets.ownerRequired": "የዚህን ንብረት ባለቤት ይምረጡ፤ ወይም «የጋራ ንብረት» የሚለውን ያመልክቱ።",
+  "assets.sharedCheck": "የጋራ ንብረት (ቋሚ ባለቤት የለውም፣ ለምሳሌ ፕሮጀክተር)",
   "assets.ownerPlaceholder": "ሠራተኛን በስም ወይም በመታወቂያ ቁጥር ይፈልጉ…",
   "assets.ownerNone": "ምንም ሠራተኛ አልተገኘም",
   "assets.ownerClear": "ባለቤቱን አስወግድ",
